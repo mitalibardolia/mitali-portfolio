@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+:where(.lime, [data-system="lime"]) [data-slot="card"],
+:where(.lime, [data-system="lime"]) [data-slot="list"],
+:where(.lime, [data-system="lime"]) [data-slot="dialog-content"],
+:where(.lime, [data-system="lime"]) .squircle,
+[data-slot="card"],
+[data-slot="list"],
+[data-slot="dialog-content"],
+.superellipse {
+  corner-smoothing: 100%;
+  corner-shape: superellipse(2);
+}
+
+/* Custom scrollbar matching Lime warm-grey surface */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--page, #ffffff);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong, #cfcdc6);
+  border-radius: 999px;
+}
+
+/* Lenis smooth scrolling */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}

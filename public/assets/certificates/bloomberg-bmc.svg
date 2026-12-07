@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700">
+  <defs>
+    <linearGradient id="bbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#121212"/>
+      <stop offset="100%" stop-color="#1f1f1f"/>
+    </linearGradient>
+    <linearGradient id="borange" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff7700"/>
+      <stop offset="100%" stop-color="#ff9933"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1000" height="700" fill="url(#bbg)"/>
+
+  <!-- Top Accent Bar -->
+  <rect x="0" y="0" width="1000" height="8" fill="url(#borange)"/>
+
+  <!-- Ornate Border -->
+  <rect x="40" y="40" width="920" height="620" fill="none" stroke="#2d2d2d" stroke-width="2" rx="4"/>
+  <rect x="48" y="48" width="904" height="604" fill="none" stroke="#ff7700" stroke-width="0.75" stroke-opacity="0.6" rx="2"/>
+
+  <!-- Bloomberg Header -->
+  <g transform="translate(100, 110)">
+    <text font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="900" fill="#ffffff" letter-spacing="1">Bloomberg</text>
+    <text x="195" y="-2" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#ff7700" letter-spacing="2">INSTITUTE</text>
+    <text y="30" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#888888" letter-spacing="3">GLOBAL BENCHMARK IN FINANCIAL EDUCATION</text>
+  </g>
+
+  <!-- Title / Recipient -->
+  <g transform="translate(500, 240)" text-anchor="middle">
+    <text font-family="'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#888888" letter-spacing="3">THIS CERTIFICATE IS AWARDED TO</text>
+    <text y="55" font-family="Georgia, serif" font-size="44" font-weight="bold" fill="#ffffff">Mitali Bardolia</text>
+    <line x1="-240" y1="75" x2="240" y2="75" stroke="#ff7700" stroke-width="2"/>
+    <text y="115" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cccccc">for successfully completing all modules of the</text>
+    <text y="160" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="bold" fill="#ff7700" letter-spacing="1">Bloomberg Market Concepts (BMC)</text>
+    <text y="195" font-family="'Segoe UI', sans-serif" font-size="13" fill="#999999">comprehensive e-learning course on financial markets and the Bloomberg Professional Service</text>
+  </g>
+
+  <!-- BMC Modules Box -->
+  <g transform="translate(150, 480)">
+    <rect width="700" height="60" rx="6" fill="#181818" stroke="#333333" stroke-width="1"/>
+    <text x="87" y="35" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">✓ Economic Indicators</text>
+    <line x1="175" y1="15" x2="175" y2="45" stroke="#333333" stroke-width="1"/>
+    <text x="262" y="35" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">✓ Currencies</text>
+    <line x1="350" y1="15" x2="350" y2="45" stroke="#333333" stroke-width="1"/>
+    <text x="437" y="35" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">✓ Fixed Income</text>
+    <line x1="525" y1="15" x2="525" y2="45" stroke="#333333" stroke-width="1"/>
+    <text x="612" y="35" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">✓ Equities</text>
+  </g>
+
+  <!-- Footer -->
+  <g transform="translate(150, 600)">
+    <text font-family="'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#888888">ISSUED: APRIL 2023</text>
+    <text y="18" font-family="'Segoe UI', sans-serif" font-size="11" fill="#666666">VERIFICATION: portal.bloombergforeducation.com</text>
+  </g>
+
+  <g transform="translate(850, 600)" text-anchor="end">
+    <text font-family="'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#ffffff">Bloomberg LP Education</text>
+    <text y="18" font-family="'Segoe UI', sans-serif" font-size="11" fill="#888888">Credential ID: BMC-2023-83921</text>
+  </g>
+</svg>
