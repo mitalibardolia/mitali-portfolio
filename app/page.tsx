@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
 import Python from "@thesvg/react/python";
 import Snowflake from "@thesvg/react/snowflake";
 import Postgresql from "@thesvg/react/postgresql";
@@ -19,24 +18,15 @@ import { Badge } from "@/components/lime/ui/badge";
 import { Separator } from "@/components/lime/ui/separator";
 import { List, ListItem } from "@/components/lime/ui/list";
 import { CopyButton } from "@/components/lime/ui/copy-button";
-import { Icon, Building, Location, Calendar } from "@/components/lime/icon";
-
-interface ProjectOutcome {
-  metric: string;
-  label: string;
-}
-
-interface ProjectData {
-  id: string;
-  title: string;
-  workSummary: string;
-  results: ProjectOutcome[];
-  description: string;
-  tool: {
-    name: string;
-    icon: React.ComponentType<{ className?: string }>;
-  };
-}
+import {
+  Icon,
+  Building,
+  Location,
+  Calendar,
+} from "@/components/lime/icon";
+import { projects } from "@/lib/data/projects";
+import { ProjectCard } from "@/components/projects/project-card";
+import { MetricNumber, NumberFlowGroup } from "@/components/shared/metric-number";
 
 export const PROFILE = {
   name: "Mitali Bardolia",
@@ -46,73 +36,6 @@ export const PROFILE = {
     "Senior Financial Planning & Analysis Analyst specializing in predictive forecasting, risk modeling, and quantitative capital allocation.",
   linkedin: "https://www.linkedin.com/in/mitali-bardolia/",
 } as const;
-
-const projects: ProjectData[] = [
-  {
-    id: "portfolio-optimization",
-    title: "Optimal portfolio construction and Markowitz optimization",
-    workSummary: "Modern portfolio theory and CAPM capital allocation in R",
-    results: [
-      { metric: "$100K", label: "capital allocated" },
-      { metric: "+18%", label: "risk-adjusted yield" },
-      { metric: "1.84", label: "optimal Sharpe ratio" },
-    ],
-    description:
-      "Constructed Naïve, Custom, and Optimal Markowitz portfolios with 10 asset classes. Calculated variance-covariance matrices, systematic risk (Beta), and efficient frontiers to maximize risk-adjusted yields.",
-    tool: {
-      name: "R",
-      icon: RLang,
-    },
-  },
-  {
-    id: "banking-risk-stress-test",
-    title: "Institutional banking risk and liquidity stress testing",
-    workSummary: "Value-at-Risk (VaR) and Basel III liquidity compliance modeling",
-    results: [
-      { metric: "99% CI", label: "parametric VaR" },
-      { metric: "Basel III", label: "LCR & NSFR stress" },
-      { metric: "3", label: "tier-1 institutions" },
-    ],
-    description:
-      "Evaluated balance sheet credit, market, and liquidity exposures at Wells Fargo, UBS, and Goldman Sachs. Simulated Value-at-Risk and liquidity coverage ratios under severe macroeconomic shock scenarios.",
-    tool: {
-      name: "Python",
-      icon: Python,
-    },
-  },
-  {
-    id: "claims-predictive-engine",
-    title: "Predictive claims inflation and vehicle trend analytics",
-    workSummary: "Automated macroeconomic risk modeling and CPI linking at GEICO",
-    results: [
-      { metric: "40%", label: "efficiency gain" },
-      { metric: "+14%", label: "cost forecast accuracy" },
-      { metric: "20%", label: "risk mitigated" },
-    ],
-    description:
-      "Engineered automated CPI-linked forecasting scripts in Python to evaluate supply chain disruptions, EV parts trends, and total loss inflation across ~35% of regional claim volume.",
-    tool: {
-      name: "Snowflake",
-      icon: Snowflake,
-    },
-  },
-  {
-    id: "land-allocation-dcf",
-    title: "Capital budgeting and commercial land allocation valuation",
-    workSummary: "Discounted cash flow (DCF) feasibility and sensitivity modeling",
-    results: [
-      { metric: "3-tier", label: "DCF / NPV / IRR model" },
-      { metric: "10%–20%", label: "sensitivity matrix" },
-      { metric: "0%", label: "margin variance" },
-    ],
-    description:
-      "Architected multi-year financial projections to determine project feasibility. Performed DCF valuations with terminal growth assumptions and a 10%–20% land acquisition sensitivity analysis to de-risk investment capital.",
-    tool: {
-      name: "Excel",
-      icon: MicrosoftExcel,
-    },
-  },
-];
 
 interface ExperienceItem {
   logoUrl?: string;
@@ -270,33 +193,9 @@ function StataIcon({ className }: { className?: string }) {
 
 export default function Home() {
   return (
-    <div className="min-h-dvh bg-page text-fg">
-      {/* Sticky Top Header */}
-      <header className="sticky top-0 z-10 flex h-14 items-center justify-between border-b border-line bg-page px-4 sm:px-6">
-        <a href="#" className="text-sm font-semibold tracking-tight text-fg hover:text-fg-2">
-          {PROFILE.name}
-        </a>
-        <div className="flex items-center gap-2">
-          <CopyButton value={PROFILE.email} variant="ghost" size="sm" />
-          <Button
-            variant="solid"
-            size="sm"
-            onClick={() => {
-              document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-            }}
-          >
-            Contact
-          </Button>
-        </div>
-      </header>
-
+    <>
       {/* Main Content Area */}
-      <motion.main
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-        className="mx-auto flex w-full max-w-2xl flex-col gap-10 px-4 pt-8 pb-20 sm:px-6 sm:pt-12"
-      >
+      <main className="mx-auto flex w-full max-w-2xl flex-col gap-10 px-4 pt-8 pb-20 sm:px-6 sm:pt-12">
         {/* 1. Hero / Key Details Section */}
         <section className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-2">
@@ -322,70 +221,88 @@ export default function Home() {
             >
               Get in touch
             </Button>
-            <a
-              href={PROFILE.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex"
+            <Button
+              nativeButton={false}
+              variant="secondary"
+              size="md"
+              render={
+                <a
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                />
+              }
             >
-              <Button variant="secondary" size="md">
-                <LinkedIn className="size-4" />
-                LinkedIn
-              </Button>
-            </a>
+              <LinkedIn className="size-4" />
+              <span>LinkedIn</span>
+            </Button>
           </div>
         </section>
 
         {/* 2. Key Metrics Row */}
-        <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <Card
-            variant="surface"
-            className="flex h-full min-h-24 flex-col justify-between gap-2 p-3.5 sm:p-4 border border-line"
-          >
-            <span className="text-lg sm:text-xl font-semibold tracking-tight text-fg tabular-nums leading-none">
-              $10M+
-            </span>
-            <span className="text-xs font-medium text-fg-3 leading-snug">
-              Growth Modeled
-            </span>
-          </Card>
+        <NumberFlowGroup>
+          <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <Card
+              variant="surface"
+              className="flex h-full min-h-24 flex-col justify-between gap-2 p-3.5 sm:p-4 border border-line"
+            >
+              <MetricNumber
+                startFrom={0}
+                value={10}
+                prefix="$"
+                suffix="M+"
+                className="text-lg sm:text-xl font-semibold tracking-tight text-fg leading-none"
+              />
+              <span className="text-xs font-medium text-fg-3 leading-snug">
+                Growth Modeled
+              </span>
+            </Card>
 
-          <Card
-            variant="surface"
-            className="flex h-full min-h-24 flex-col justify-between gap-2 p-3.5 sm:p-4 border border-line"
-          >
-            <span className="text-lg sm:text-xl font-semibold tracking-tight text-fg tabular-nums leading-none">
-              $5M–$10M
-            </span>
-            <span className="text-xs font-medium text-fg-3 leading-snug">
-              Capital Assessed
-            </span>
-          </Card>
+            <Card
+              variant="surface"
+              className="flex h-full min-h-24 flex-col justify-between gap-2 p-3.5 sm:p-4 border border-line"
+            >
+              <span className="inline-flex items-baseline text-lg sm:text-xl font-semibold tracking-tight text-fg tabular-nums leading-none">
+                <MetricNumber startFrom={0} value={5} prefix="$" suffix="M" />
+                <span>–</span>
+                <MetricNumber startFrom={0} value={10} prefix="$" suffix="M" />
+              </span>
+              <span className="text-xs font-medium text-fg-3 leading-snug">
+                Capital Assessed
+              </span>
+            </Card>
 
-          <Card
-            variant="surface"
-            className="flex h-full min-h-24 flex-col justify-between gap-2 p-3.5 sm:p-4 border border-line"
-          >
-            <span className="text-lg sm:text-xl font-semibold tracking-tight text-fg tabular-nums leading-none">
-              $200K+
-            </span>
-            <span className="text-xs font-medium text-fg-3 leading-snug">
-              Monthly Cost Opportunity
-            </span>
-          </Card>
+            <Card
+              variant="surface"
+              className="flex h-full min-h-24 flex-col justify-between gap-2 p-3.5 sm:p-4 border border-line"
+            >
+              <MetricNumber
+                startFrom={0}
+                value={200}
+                prefix="$"
+                suffix="K+"
+                className="text-lg sm:text-xl font-semibold tracking-tight text-fg leading-none"
+              />
+              <span className="text-xs font-medium text-fg-3 leading-snug">
+                Monthly Cost Opportunity
+              </span>
+            </Card>
 
-          <Card
-            variant="surface"
-            className="flex h-full min-h-24 flex-col justify-between gap-2 p-3.5 sm:p-4 border border-line"
-          >
-            <span className="text-lg sm:text-xl font-semibold tracking-tight text-fg tabular-nums leading-none">
-              40%–45%
-            </span>
-            <span className="text-xs font-medium text-fg-3 leading-snug">
-              Unit-Cost Potential
-            </span>
-          </Card>
-        </section>
+            <Card
+              variant="surface"
+              className="flex h-full min-h-24 flex-col justify-between gap-2 p-3.5 sm:p-4 border border-line"
+            >
+              <span className="inline-flex items-baseline text-lg sm:text-xl font-semibold tracking-tight text-fg tabular-nums leading-none">
+                <MetricNumber startFrom={0} value={40} suffix="%" />
+                <span>–</span>
+                <MetricNumber startFrom={0} value={45} suffix="%" />
+              </span>
+              <span className="text-xs font-medium text-fg-3 leading-snug">
+                Unit-Cost Potential
+              </span>
+            </Card>
+          </section>
+        </NumberFlowGroup>
 
         {/* 3. Projects Section (Clean Data / UI Separation) */}
         <section className="flex flex-col gap-3">
@@ -393,33 +310,7 @@ export default function Home() {
 
           <div className="flex flex-col gap-3">
             {projects.map((project) => (
-              <Card key={project.id} variant="surface" className="gap-3 p-5">
-                {/* Title & Tool Logo */}
-                <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="flex flex-col gap-0.5">
-                    <p className="text-base font-semibold text-fg">{project.title}</p>
-                    <p className="text-xs text-fg-3">{project.workSummary}</p>
-                  </div>
-                  <Badge variant="neutral" className="mt-1 sm:mt-0">
-                    <project.tool.icon className="size-3.5" />
-                    <span>{project.tool.name}</span>
-                  </Badge>
-                </div>
-
-                {/* Description / Summary */}
-                <p className="text-sm text-fg-2">{project.description}</p>
-
-                {/* Key Outcomes / Results as Highlighted Pills */}
-                <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                  <span className="text-xs font-medium text-fg-3">Business decision:</span>
-                  {project.results.map((item) => (
-                    <Badge key={item.label} variant="accent">
-                      <span className="font-semibold tabular-nums text-fg">{item.metric}</span>
-                      <span className="text-fg-2">{item.label}</span>
-                    </Badge>
-                  ))}
-                </div>
-              </Card>
+              <ProjectCard key={project.id} project={project} />
             ))}
           </div>
         </section>
@@ -753,31 +644,38 @@ export default function Home() {
 
             <div className="flex items-center gap-2">
               <CopyButton value={PROFILE.email} variant="secondary" size="md" />
-              <a
-                href={PROFILE.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex"
+              <Button
+                nativeButton={false}
+                variant="secondary"
+                size="md"
+                render={
+                  <a
+                    href={PROFILE.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  />
+                }
               >
-                <Button variant="secondary" size="md">
-                  <LinkedIn className="size-4" />
-                  LinkedIn
-                </Button>
-              </a>
-              <a href={`mailto:${PROFILE.email}`} className="inline-flex">
-                <Button variant="solid" size="md">
-                  Send email
-                </Button>
-              </a>
+                <LinkedIn className="size-4" />
+                <span>LinkedIn</span>
+              </Button>
+              <Button
+                nativeButton={false}
+                variant="solid"
+                size="md"
+                render={<a href={`mailto:${PROFILE.email}`} />}
+              >
+                Send email
+              </Button>
             </div>
           </Card>
         </section>
-      </motion.main>
+      </main>
 
       {/* Footer */}
       <footer className="border-t border-line py-8 text-center text-xs text-fg-3">
         {PROFILE.name} • {PROFILE.location} • 2026
       </footer>
-    </div>
+    </>
   );
 }

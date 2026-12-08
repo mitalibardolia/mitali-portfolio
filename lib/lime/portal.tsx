@@ -41,7 +41,11 @@ export function useLimePortal() {
   const scoped = useContext(LimePortalContext);
   const [own, setOwn] = useState<HTMLElement | null>(null);
   useEffect(() => {
-    if (scoped === undefined) setOwn(fallbackContainer());
+    if (scoped !== undefined) return;
+    const rafId = window.requestAnimationFrame(() => {
+      setOwn(fallbackContainer());
+    });
+    return () => window.cancelAnimationFrame(rafId);
   }, [scoped]);
   return scoped === undefined ? own : scoped;
 }

@@ -4,6 +4,7 @@ import "@/components/lime/styles.css";
 import "./globals.css";
 import { LimePortalProvider } from "@/lib/lime/portal";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
+import { SiteHeader } from "@/components/layout/site-header";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,7 +32,12 @@ export default function RootLayout({
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <body className="lime min-h-dvh bg-page text-fg font-sans antialiased" suppressHydrationWarning>
         <LimePortalProvider>
-          <SmoothScroll>{children}</SmoothScroll>
+          <SmoothScroll>
+            <div className="min-h-dvh bg-page text-fg">
+              <SiteHeader />
+              {children}
+            </div>
+          </SmoothScroll>
         </LimePortalProvider>
       </body>
     </html>

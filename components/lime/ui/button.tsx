@@ -32,7 +32,7 @@ const buttonVariants = cva(
       variant: {
         primary: 'glow glow-accent bg-accent text-on-accent data-disabled:not-aria-busy:bg-surface-2 data-disabled:not-aria-busy:text-fg-disabled',
         solid: 'bg-ink text-fg-inverse hover:not-data-disabled:bg-ink-hover active:not-data-disabled:bg-ink-active data-disabled:not-aria-busy:bg-surface-2 data-disabled:not-aria-busy:text-fg-disabled',
-        secondary: 'bg-surface-2 text-fg hover:not-data-disabled:bg-surface-3 data-disabled:not-aria-busy:text-fg-disabled',
+        secondary: 'border border-line bg-raised text-fg hover:not-data-disabled:bg-surface active:not-data-disabled:bg-surface-2 data-disabled:not-aria-busy:border-transparent data-disabled:not-aria-busy:bg-surface-2 data-disabled:not-aria-busy:text-fg-disabled',
         outline: 'border border-line-strong bg-transparent text-fg hover:not-data-disabled:bg-surface data-disabled:not-aria-busy:text-fg-disabled',
         ghost: 'bg-transparent text-fg hover:not-data-disabled:bg-surface-2 data-disabled:not-aria-busy:text-fg-disabled',
         destructive: 'glow glow-danger bg-danger text-on-danger data-disabled:not-aria-busy:bg-surface-2 data-disabled:not-aria-busy:text-fg-disabled',

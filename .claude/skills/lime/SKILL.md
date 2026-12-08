@@ -22,6 +22,12 @@ Menus, dialogs, popovers and toasts render at the end of the body; LimePortalPro
 7. Lint: install it once with `npx shadcn@latest add https://design.how/r/lime/lint.json`, then run `npx eslint -c lime.eslint.config.mjs .`. Each message names the fix.
 8. Review before you finish: run the lint and fix every error, then render the screen at 390 and 1280 wide, check it against the global rules and the anti-slop list, fix the worst defect, and check again. Done when no MUST or NEVER is broken and no raw color, size or font is left. Run ui-review when it is installed.
 
+## Reusability & Component Consistency Rules
+- **Check existing components first**: Before creating any new UI component in `components/`, inspect `components/lime/ui/` and `https://design.how/r/lime/registry.json`. Install or reuse existing Lime primitives (`Button`, `Card`, `Badge`, `Segmented`, `Tabs`, `List`, `Dialog`, `CopyButton`) rather than writing bespoke controls.
+- **Add proper variants instead of ad-hoc restyling**: When a reusable component needs a distinct visual mode or layout size, extend its `cva` `variant` / `size` definition cleanly or wrap it in a typed reusable project component so every call site stays consistent. Keep adjacent buttons and icon controls at matching sizes and harmonized variants.
+- **No unnecessary filler or layout drift**: Keep labels direct and concise (no redundant "Interactive" tags or AI clichés), and reserve stable heights for dynamic text/description containers so switching states never causes container height jumps.
+- **Animate changing numbers cleanly**: Use `@number-flow/react` inside Lime views for animated counts, slide indices, and live numeric transitions where appropriate.
+
 ## Priority order
 When rules conflict, the earlier item wins.
 1. Accessibility and keyboard behavior

@@ -31,8 +31,8 @@ const lime = (await import(pathToFileURL(plugin).href)).default;
 // The paths every system's lint skips (build output, shadcn's own components/ui), from the shared file beside the plugin.
 const {LINT_IGNORES} = await import(pathToFileURL(join(dirname(plugin), 'value-rules.mjs')).href);
 
-export default [
-  {ignores: [...LINT_IGNORES, '**/lib/lime/lint/**']},
+const limeConfig = [
+  {ignores: [...LINT_IGNORES, '**/lib/lime/lint/**', '.agents/**', '.claude/**']},
   {
     files: ['**/*.{js,jsx,ts,tsx}'],
     languageOptions: {parser: tsParser, parserOptions: {ecmaFeatures: {jsx: true}}},
@@ -43,3 +43,5 @@ export default [
   },
   {files: ['**/components/lime/{ui,ai}/**', '**/components/lime/icon.tsx', '**/lib/lime/**'], rules: lime.configs.source.rules},
 ];
+
+export default limeConfig;

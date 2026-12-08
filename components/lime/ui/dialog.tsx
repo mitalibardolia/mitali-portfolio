@@ -31,6 +31,7 @@ const dialogVariants = cva(
         sm: 'max-w-overlay-sm',
         md: 'max-w-overlay',
         lg: 'max-w-overlay-lg',
+        xl: 'max-w-5xl',
       },
     },
     defaultVariants: {size: 'md'},
