@@ -197,7 +197,7 @@ export const projects: ProjectData[] = [
       { metric: "-30.4%", label: "monthly loss cut" },
     ],
     description:
-      "Built the 20-slide monthly executive review tracking P&L margins, 41,735 opened claims, cost per claim, and 66.0 FTE capacity across 7 TPA clients, pairing actual unit economics with 2027 to 2028 forecasts and pricing plans.",
+      "Built the Monthly Executive Review tracking P&L margins, 41,735 opened claims, cost per claim, and 66.0 FTE capacity across 7 TPA clients, pairing actual unit economics with 2027 to 2028 forecasts and pricing plans.",
     toolKey: "powerpoint",
     toolName: "PowerPoint",
     ctaLabel: "View deck",
@@ -249,7 +249,7 @@ export const projects: ProjectData[] = [
     id: "portfolio-optimization",
     slug: "portfolio-optimization",
     period: "Mar 2024",
-    title: "Optimal portfolio construction and Markowitz optimization",
+    title: "Portfolio Construction and Analysis",
     workSummary: "Modern portfolio theory and CAPM capital allocation in R",
     results: [
       { metric: "$100K", label: "capital allocated" },
@@ -257,7 +257,7 @@ export const projects: ProjectData[] = [
       { metric: "1.84", label: "optimal Sharpe ratio" },
     ],
     description:
-      "Constructed Naive, Custom, and Optimal Markowitz portfolios across 10 asset classes. Calculated variance-covariance matrices, systematic risk (Beta), and efficient frontiers to maximize risk-adjusted yields.",
+      "Constructed Naive, Custom, and Optimal portfolios across 10 asset classes. Calculated variance-covariance matrices, systematic risk (Beta), and efficient frontiers to maximize risk-adjusted yields.",
     toolKey: "r",
     toolName: "R",
     ctaLabel: "View project",
@@ -289,7 +289,7 @@ export const projects: ProjectData[] = [
     id: "banking-risk-stress-test",
     slug: "banking-risk-stress-test",
     period: "Jul 2023",
-    title: "Institutional banking risk and liquidity stress testing",
+    title: "Risk Assessment of Financial Institutions",
     workSummary: "Value-at-Risk (VaR) and Basel III liquidity compliance modeling",
     results: [
       { metric: "99% CI", label: "parametric VaR" },
@@ -329,7 +329,7 @@ export const projects: ProjectData[] = [
     id: "claims-predictive-engine",
     slug: "claims-predictive-engine",
     period: "2024 to 2025",
-    title: "Predictive claims inflation and vehicle trend analytics",
+    title: "Predictive Claims Inflation and Vehicle Trend Analytics",
     workSummary: "Automated macroeconomic risk modeling and CPI linking at GEICO",
     results: [
       { metric: "40%", label: "efficiency gain" },
@@ -369,7 +369,7 @@ export const projects: ProjectData[] = [
     id: "land-allocation-dcf",
     slug: "land-allocation-dcf",
     period: "May 2023",
-    title: "Capital budgeting and commercial land allocation valuation",
+    title: "Optimal Land Allocation and Risk Management in Agricultural Investment",
     workSummary: "Discounted cash flow (DCF) feasibility and sensitivity modeling",
     results: [
       { metric: "3-tier", label: "DCF / NPV / IRR model" },

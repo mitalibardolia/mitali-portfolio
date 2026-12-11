@@ -59,7 +59,7 @@ const experiences: ExperienceItem[] = [
     role: "Senior FP&A analyst",
     company: "GEICO",
     location: "Chicago, IL",
-    period: "Feb 2026 – Present",
+    period: "Oct 2025 – Nov 2026",
     isCurrent: true,
     highlight: "$25M unit",
     description:
@@ -73,7 +73,7 @@ const experiences: ExperienceItem[] = [
     role: "FP&A analyst",
     company: "GEICO",
     location: "Chicago, IL",
-    period: "Sep 2024 – Jan 2026",
+    period: "Sep 2024 – Sep 2025",
     highlight: "Auto damage",
     description:
       "Managed financial and operational data for Auto Damage portfolio (~35% regional volume). Automated inflation-adjusted vehicle trend models with CPI-linked Python scripts (40% efficiency boost) and mitigated exposure by up to 20% in ERM alignment.",
@@ -632,8 +632,7 @@ export default function Home() {
         <section id="contact" className="flex flex-col gap-3">
           <h2 className="text-lg font-semibold text-fg">Contact</h2>
           <p className="text-sm text-fg-2">
-            Open to corporate FP&A leadership, strategic finance advisory, and quantitative modeling
-            discussions.
+            Get in touch to discuss building dynamic financial models, automated reporting piplelines, and margin-expansion strategies.
           </p>
 
           <Card variant="surface" className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">

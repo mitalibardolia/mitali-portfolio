@@ -50,7 +50,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           <div className="flex flex-1 flex-col gap-1">
             <div className="flex items-center gap-1.5 text-sm font-medium text-fg">
               <Icon icon={PresentationFile} size={16} />
-              <span>{project.deck.slideCount}-slide monthly review deck</span>
+              <span>monthly review deck</span>
             </div>
             <p className="text-sm text-fg-2">
               Includes P&amp;L income statement, 2027 to 2028 roadmap, staffing variance, and 7 client reviews.
