@@ -228,9 +228,6 @@ export function ResumeView() {
                             <Icon icon={Location} size={12} />
                             <span>{exp.location}</span>
                           </Badge>
-                          {exp.highlight && (
-                            <Badge variant="accent">{exp.highlight}</Badge>
-                          )}
                         </div>
 
                         <ul className="flex flex-col gap-2 text-sm leading-normal text-fg-2">
