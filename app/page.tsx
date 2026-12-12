@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import Python from "@thesvg/react/python";
 import Snowflake from "@thesvg/react/snowflake";
 import Postgresql from "@thesvg/react/postgresql";
@@ -20,159 +21,27 @@ import { List, ListItem } from "@/components/lime/ui/list";
 import { CopyButton } from "@/components/lime/ui/copy-button";
 import {
   Icon,
+  ArrowRight,
   Building,
   Location,
   Calendar,
+  Document,
+  DocumentPdf,
+  Download,
 } from "@/components/lime/icon";
+import {
+  CERTIFICATES,
+  EDUCATION,
+  EXPERIENCES,
+  PROFILE,
+  RECOMMENDATION_LETTER,
+  RESUME_DOCUMENT,
+  RESUME_SUMMARY,
+} from "@/lib/data/documents";
 import { projects } from "@/lib/data/projects";
 import { ProjectCard } from "@/components/projects/project-card";
+import { CompanyMark } from "@/components/documents/company-mark";
 import { MetricNumber, NumberFlowGroup } from "@/components/shared/metric-number";
-
-export const PROFILE = {
-  name: "Mitali Bardolia",
-  email: "mitalibardolia26@gmail.com",
-  location: "Chicago, IL",
-  headline:
-    "Senior Financial Planning & Analysis Analyst specializing in predictive forecasting, risk modeling, and quantitative capital allocation.",
-  linkedin: "https://www.linkedin.com/in/mitali-bardolia/",
-} as const;
-
-interface ExperienceItem {
-  logoUrl?: string;
-  logoImage?: string;
-  id: string;
-  role: string;
-  company: string;
-  location: string;
-  period: string;
-  isCurrent?: boolean;
-  highlight?: string;
-  description: string;
-  skills: string[];
-}
-
-const experiences: ExperienceItem[] = [
-  {
-    logoUrl: "https://www.logo.dev/search/brands/geico.com",
-    logoImage: "/assets/geico.png",
-    id: "geico-sr-fpa",
-    role: "Senior FP&A analyst",
-    company: "GEICO",
-    location: "Chicago, IL",
-    period: "Oct 2025 – Nov 2026",
-    isCurrent: true,
-    highlight: "$25M unit",
-    description:
-      "Direct FP&A for the $25M Emerging Business unit across 6+ client portfolios targeting 40% YoY growth. Architect multi-year forecasting models, dynamic FTE capacity frameworks, and unit-cost pricing in Snowflake SQL and Python for C-suite executive presentations.",
-    skills: ["Snowflake", "Python", "P&L management", "Power BI"],
-  },
-  {
-    logoUrl: "https://www.logo.dev/search/brands/geico.com",
-    logoImage: "/assets/geico.png",
-    id: "geico-fpa",
-    role: "FP&A analyst",
-    company: "GEICO",
-    location: "Chicago, IL",
-    period: "Sep 2024 – Sep 2025",
-    highlight: "Auto damage",
-    description:
-      "Managed financial and operational data for Auto Damage portfolio (~35% regional volume). Automated inflation-adjusted vehicle trend models with CPI-linked Python scripts (40% efficiency boost) and mitigated exposure by up to 20% in ERM alignment.",
-    skills: ["Claims analytics", "CPI modeling", "ERM risk", "SQL"],
-  },
-  {
-    logoUrl: "https://www.logo.dev/search/brands/geico.com",
-    logoImage: "/assets/geico.png",
-    id: "geico-intern",
-    role: "Analyst intern",
-    company: "GEICO",
-    location: "Chevy Chase, MD",
-    period: "Jun 2024 – Aug 2024",
-    description:
-      "Optimized enterprise data infrastructure using SQL, boosting data extraction efficiency by 30% and improving reporting turnaround times. Presented analytical findings directly to senior leadership.",
-    skills: ["SQL", "Data infrastructure", "Executive presentation"],
-  },
-  {
-    logoImage: "/assets/skywalker.png",
-    id: "skywalker-intern",
-    role: "Analyst intern",
-    company: "Skywalker Property Partners",
-    location: "Bedford, TX",
-    period: "Jan 2024 – May 2024",
-    description:
-      "Developed M&A cash flow forecasts in Excel, abstracted commercial lease agreements, and audited 1,000+ invoices with zero margin variance to protect operational expenditure.",
-    skills: ["M&A cash flows", "Lease abstraction", "Excel"],
-  },
-  {
-    logoUrl: "/assets/uta.jpeg",
-    logoImage: "/assets/uta.jpeg",
-    id: "uta-assistant",
-    role: "Post award student assistant",
-    company: "University of Texas at Arlington",
-    location: "Arlington, TX",
-    period: "Aug 2023 – Jan 2024",
-    description:
-      "Managed research award closures in Excel and streamlined record management, cutting retrieval time by 50% across grant cycles.",
-    skills: ["Grant accounting", "Compliance", "Excel"],
-  },
-  {
-    id: "ranjit-analyst",
-    role: "Finance analyst",
-    company: "Ranjit Galledar & Company",
-    location: "Gujarat, India",
-    period: "Sep 2021 – Nov 2022",
-    description:
-      "Conducted DCF, NPV, and IRR valuations across 100+ corporate clients. Designed automated financial models and reporting dashboards driving 30% operational cost savings.",
-    skills: ["DCF / NPV / IRR", "Financial modeling", "Corporate valuation"],
-  },
-];
-
-interface CertificateItem {
-  id: string;
-  title: string;
-  issuer: string;
-  date: string;
-  image: string;
-  badge?: string;
-}
-
-const certificates: CertificateItem[] = [
-  {
-    id: "sie",
-    title: "Securities Industry Essentials (SIE)",
-    issuer: "FINRA",
-    date: "Jan 2026",
-    badge: "Active",
-    image: "/assets/certificates/finra-sie.svg",
-  },
-  {
-    id: "financial-modeling",
-    title: "Financial modeling and forecasting",
-    issuer: "LinkedIn Learning",
-    date: "Apr 2024",
-    image: "/assets/certificates/linkedin-financial-modeling.svg",
-  },
-  {
-    id: "capital-markets",
-    title: "Understanding of capital markets",
-    issuer: "LinkedIn Learning",
-    date: "Aug 2023",
-    image: "/assets/certificates/linkedin-capital-markets.svg",
-  },
-  {
-    id: "bmc",
-    title: "Bloomberg Market Concept (BMC)",
-    issuer: "Bloomberg",
-    date: "Apr 2023",
-    image: "/assets/certificates/bloomberg-bmc.svg",
-  },
-  {
-    id: "ca-icai",
-    title: "Chartered Accountant (Foundation & Intermediate)",
-    issuer: "The Institute of Chartered Accountants of India (ICAI)",
-    date: "Nov 2018",
-    image: "/assets/certificates/icai-ca.svg",
-  },
-];
 
 function BloombergIcon({ className }: { className?: string }) {
   return (
@@ -211,7 +80,7 @@ export default function Home() {
             {PROFILE.headline}
           </p>
 
-          <div className="mt-2 flex items-center gap-3">
+          <div className="mt-2 flex flex-wrap items-center gap-2.5">
             <Button
               variant="primary"
               size="md"
@@ -220,6 +89,15 @@ export default function Home() {
               }}
             >
               Get in touch
+            </Button>
+            <Button
+              nativeButton={false}
+              variant="secondary"
+              size="md"
+              render={<Link href="/resume" />}
+            >
+              <Icon icon={DocumentPdf} size={16} />
+              <span>Resume</span>
             </Button>
             <Button
               nativeButton={false}
@@ -320,8 +198,12 @@ export default function Home() {
           <h2 className="text-lg font-semibold text-fg">Experience</h2>
 
           <div className="flex flex-col">
-            {experiences.map((exp, index) => {
-              const isLast = index === experiences.length - 1;
+            {EXPERIENCES.map((exp, index) => {
+              const isLast = index === EXPERIENCES.length - 1;
+              const linkedProjects = (exp.relatedProjectSlugs ?? [])
+                .map((slug) => projects.find((p) => p.slug === slug))
+                .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
               return (
                 <div key={exp.id} className="flex gap-3 sm:gap-4">
                   {/* Left Timeline Rail */}
@@ -339,32 +221,11 @@ export default function Home() {
                     {/* Role Title & Highlight Badge */}
                     <div className="flex flex-wrap items-center justify-between gap-1.5">
                       <div className="flex items-center gap-2">
-                        {exp.company === "GEICO" ? (
-                          <a
-                            href={exp.logoUrl || "https://www.logo.dev/search/brands/geico.com"}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex shrink-0 items-center overflow-hidden rounded-control"
-                          >
-                            <Image
-                              src="/assets/geico.png"
-                              alt={`${exp.company} logo`}
-                              width={20}
-                              height={20}
-                              className="size-5 rounded-control object-cover"
-                            />
-                          </a>
-                        ) : exp.logoImage ? (
-                          <div className="inline-flex shrink-0 items-center overflow-hidden rounded-control bg-page border border-line">
-                            <Image
-                              src={exp.logoImage}
-                              alt={`${exp.company} logo`}
-                              width={20}
-                              height={20}
-                              className="size-5 rounded-control object-contain"
-                            />
-                          </div>
-                        ) : null}
+                        <CompanyMark
+                          company={exp.company}
+                          logoImage={exp.logoImage}
+                          logoUrl={exp.logoUrl}
+                        />
                         <p className="text-base font-semibold text-fg">
                           {exp.company} | {exp.role}
                         </p>
@@ -387,7 +248,7 @@ export default function Home() {
                     </div>
 
                     {/* Description */}
-                    <p className="text-sm text-fg-2">{exp.description}</p>
+                    <p className="text-sm text-fg-2">{exp.summary}</p>
 
                     {/* Skill Tags */}
                     {exp.skills && (
@@ -402,11 +263,100 @@ export default function Home() {
                         ))}
                       </div>
                     )}
+
+                    {/* Connected Case Studies & Endorsement */}
+                    {(linkedProjects.length > 0 || exp.isCurrent) && (
+                      <div className="flex flex-wrap items-center gap-2 pt-1">
+                        {linkedProjects.map((project) => (
+                          <Button
+                            key={project.slug}
+                            nativeButton={false}
+                            variant="outline"
+                            size="sm"
+                            render={<Link href={`/projects/${project.slug}`} />}
+                          >
+                            <span>{project.title}</span>
+                            <Icon icon={ArrowRight} size={16} />
+                          </Button>
+                        ))}
+                        {exp.isCurrent && (
+                          <Button
+                            nativeButton={false}
+                            variant="outline"
+                            size="sm"
+                            render={<Link href="/recommendation" />}
+                          >
+                            <Icon icon={Document} size={16} />
+                            <span>GEICO recommendation</span>
+                          </Button>
+                        )}
+                      </div>
+                    )}
                   </Card>
                 </div>
               );
             })}
           </div>
+        </section>
+
+        {/* 5. Recommendation Section */}
+        <section id="recommendation" className="flex flex-col gap-3">
+          <h2 className="text-lg font-semibold text-fg">Recommendation</h2>
+
+          <Card variant="surface" className="gap-4 p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <Image
+                src="/assets/geico.svg"
+                alt="GEICO"
+                width={94}
+                height={16}
+                className="h-4 w-auto"
+              />
+              <Badge variant="neutral">{RECOMMENDATION_LETTER.date}</Badge>
+            </div>
+
+            <p className="text-sm leading-normal text-fg">
+              &ldquo;{RECOMMENDATION_LETTER.highlightQuote}&rdquo;
+            </p>
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-col">
+                <span className="text-sm font-semibold text-fg">
+                  {RECOMMENDATION_LETTER.author.name}
+                </span>
+                <span className="text-xs text-fg-3">
+                  {RECOMMENDATION_LETTER.author.title} | {RECOMMENDATION_LETTER.author.company}
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <Button
+                  nativeButton={false}
+                  variant="outline"
+                  size="sm"
+                  render={
+                    <a
+                      href={RECOMMENDATION_LETTER.pdfUrl}
+                      download={RECOMMENDATION_LETTER.pdfFilename}
+                    />
+                  }
+                >
+                  <Icon icon={Download} size={16} />
+                  <span>Download PDF</span>
+                </Button>
+
+                <Button
+                  nativeButton={false}
+                  variant="secondary"
+                  size="sm"
+                  render={<Link href="/recommendation" />}
+                >
+                  <span>Read full letter</span>
+                  <Icon icon={ArrowRight} size={16} />
+                </Button>
+              </div>
+            </div>
+          </Card>
         </section>
 
         {/* 5. Skills Section */}
@@ -531,84 +481,47 @@ export default function Home() {
           <h2 className="text-lg font-semibold text-fg">Education</h2>
 
           <div className="grid gap-3 sm:grid-cols-2">
-            {/* UT Arlington Card with Logo */}
-            <Card variant="surface" className="flex flex-col gap-2.5 p-4">
-              {/* Header: Logo + Course Name */}
-              <div className="flex items-center gap-3">
-                <div className="relative size-11 shrink-0 overflow-hidden rounded-md bg-page p-1 border border-line">
-                  <Image
-                    src="/assets/uta.jpeg"
-                    alt="University of Texas at Arlington logo"
-                    width={44}
-                    height={44}
-                    className="size-full object-contain rounded-sm scale-125"
-                  />
+            {EDUCATION.map((edu) => (
+              <Card key={edu.id} variant="surface" className="flex flex-col gap-2.5 p-4">
+                <div className="flex items-center gap-3">
+                  <div className="relative size-11 shrink-0 overflow-hidden rounded-md border border-line bg-page p-1">
+                    <Image
+                      src={edu.logo}
+                      alt={edu.logoAlt}
+                      width={44}
+                      height={44}
+                      className="size-full rounded-sm object-contain"
+                    />
+                  </div>
+                  <p className="text-sm font-semibold leading-snug text-fg">
+                    {edu.shortDegree}
+                  </p>
                 </div>
-                <p className="text-sm font-semibold text-fg leading-snug">
-                  MS in quantitative finance
-                </p>
-              </div>
 
-              {/* Chips row spanning full width under the picture */}
-              <div className="flex flex-wrap items-center gap-1.5">
-                <Badge variant="neutral">
-                  <Icon icon={Building} size={12} />
-                  <span>UT Arlington</span>
-                </Badge>
-                <Badge variant="neutral">Master&apos;s</Badge>
-                <Badge variant="accent" size="sm">GPA 3.92</Badge>
-                <div className="flex items-center gap-1 text-xs text-fg-3">
-                  <Icon icon={Calendar} size={12} />
-                  <span>Jan 2023 – Aug 2024</span>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <Badge variant="neutral">
+                    <Icon icon={Building} size={12} />
+                    <span>{edu.shortInstitution}</span>
+                  </Badge>
+                  <Badge variant="neutral">{edu.levelLabel}</Badge>
+                  {edu.gpa && (
+                    <Badge variant="accent" size="sm">
+                      {edu.gpa}
+                    </Badge>
+                  )}
+                  <div className="flex items-center gap-1 text-xs text-fg-3">
+                    <Icon icon={Calendar} size={12} />
+                    <span>{edu.period}</span>
+                  </div>
                 </div>
-              </div>
 
-              {/* Description spanning full width */}
-              <p className="text-xs text-fg-2">
-                Investment banking, portfolio construction, derivatives, risk management.
-              </p>
-            </Card>
-
-            {/* VNSGU Card with Logo */}
-            <Card variant="surface" className="flex flex-col gap-2.5 p-4">
-              {/* Header: Logo + Course Name */}
-              <div className="flex items-center gap-3">
-                <div className="relative size-11 shrink-0 overflow-hidden rounded-md bg-page p-1 border border-line">
-                  <Image
-                    src="/assets/vnsgu.png"
-                    alt="Veer Narmad South Gujarat University logo"
-                    width={44}
-                    height={44}
-                    className="size-full object-contain rounded-sm"
-                  />
-                </div>
-                <p className="text-sm font-semibold text-fg leading-snug">
-                  B.Com in accounting and finance
-                </p>
-              </div>
-
-              {/* Chips row spanning full width under the picture */}
-              <div className="flex flex-wrap items-center gap-1.5">
-                <Badge variant="neutral">
-                  <Icon icon={Building} size={12} />
-                  <span>VNSGU</span>
-                </Badge>
-                <Badge variant="neutral">Bachelor&apos;s</Badge>
-                <div className="flex items-center gap-1 text-xs text-fg-3">
-                  <Icon icon={Calendar} size={12} />
-                  <span>Jun 2018 – Jul 2021</span>
-                </div>
-              </div>
-
-              {/* Description spanning full width */}
-              <p className="text-xs text-fg-2">
-                Advanced statistics, accounting, economics, investment principles.
-              </p>
-            </Card>
+                <p className="text-xs text-fg-2">{edu.shortCoursework}</p>
+              </Card>
+            ))}
           </div>
 
           <List variant="grouped" className="mt-2">
-            {certificates.map((cert) => (
+            {CERTIFICATES.map((cert) => (
               <ListItem
                 key={cert.id}
                 dense
@@ -626,13 +539,68 @@ export default function Home() {
           </List>
         </section>
 
+        {/* 7. Resume Section (matches Recommendation preview card UI) */}
+        <section id="resume" className="flex flex-col gap-3">
+          <h2 className="text-lg font-semibold text-fg">Resume</h2>
+
+          <Card variant="surface" className="gap-4 p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-sm font-semibold text-fg">
+                <Icon icon={DocumentPdf} size={16} />
+                <span>{RESUME_DOCUMENT.title}</span>
+              </div>
+              <Badge variant="neutral">{RESUME_DOCUMENT.updatedLabel}</Badge>
+            </div>
+
+            <p className="text-sm leading-normal text-fg">{RESUME_SUMMARY}</p>
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-col">
+                <span className="text-sm font-semibold text-fg">
+                  {PROFILE.name}
+                </span>
+                <span className="text-xs text-fg-3">
+                  {PROFILE.roleTitle} | MS Quantitative Finance (3.92 GPA)
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <Button
+                  nativeButton={false}
+                  variant="outline"
+                  size="sm"
+                  render={
+                    <a
+                      href={RESUME_DOCUMENT.pdfUrl}
+                      download={RESUME_DOCUMENT.pdfFilename}
+                    />
+                  }
+                >
+                  <Icon icon={Download} size={16} />
+                  <span>Download PDF</span>
+                </Button>
+
+                <Button
+                  nativeButton={false}
+                  variant="secondary"
+                  size="sm"
+                  render={<Link href="/resume" />}
+                >
+                  <span>View full resume</span>
+                  <Icon icon={ArrowRight} size={16} />
+                </Button>
+              </div>
+            </div>
+          </Card>
+        </section>
+
         <Separator />
 
-        {/* 7. Contact Section */}
+        {/* 8. Contact Section */}
         <section id="contact" className="flex flex-col gap-3">
           <h2 className="text-lg font-semibold text-fg">Contact</h2>
           <p className="text-sm text-fg-2">
-            Get in touch to discuss building dynamic financial models, automated reporting piplelines, and margin-expansion strategies.
+            Get in touch to discuss building dynamic financial models, automated reporting pipelines, and margin-expansion strategies.
           </p>
 
           <Card variant="surface" className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">

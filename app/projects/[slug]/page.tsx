@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ChevronRight, Icon } from "@/components/lime/icon";
 import { Badge } from "@/components/lime/ui/badge";
 import { Card } from "@/components/lime/ui/card";
 import { List, ListItem } from "@/components/lime/ui/list";
@@ -9,6 +8,7 @@ import { Separator } from "@/components/lime/ui/separator";
 import { DeckViewer } from "@/components/projects/deck-viewer";
 import { ProjectStickyView } from "@/components/projects/project-sticky-view";
 import { ProjectToolBadge } from "@/components/projects/project-tool-badge";
+import { DocumentsList } from "@/components/documents/documents-list";
 import { getProjectBySlug, projects } from "@/lib/data/projects";
 
 export function generateStaticParams() {
@@ -113,10 +113,15 @@ async function ProjectDetailContent({
               href={`/projects/${item.slug}`}
               title={item.title}
               description={item.workSummary}
-              trailing={<Icon icon={ChevronRight} size={16} />}
             />
           ))}
         </List>
+      </section>
+
+      {/* 6. Supporting Documents */}
+      <section className="flex flex-col gap-3">
+        <h2 className="text-lg font-semibold text-fg">Resume and recommendation</h2>
+        <DocumentsList />
       </section>
     </ProjectStickyView>
   );
